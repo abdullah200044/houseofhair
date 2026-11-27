@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbershop House of Hair – Langerwehe</title>
+<style>
+:root{--bg:#ebe8e0;--surface:#f6f4ee;--text:#111111;--muted:#3d3d38;--gold:#7a5f26;--gold-soft:#6b5120;--green:#ebe8e0;--green-text:#111111;--border:#cfc9bb;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;font-size:1.06rem;line-height:1.7;letter-spacing:.02em}
+.hero{background:var(--green);color:var(--green-text);text-align:center;padding:36px 20px}
+.frame{border:1px solid var(--gold-soft);padding:6px;max-width:760px;margin:0 auto}
+.frame-in{border:1px solid var(--gold-soft);padding:54px 22px 50px}
+.eyebrow{font-size:.95rem;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-soft)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,8vw,4rem);line-height:1.08;margin:14px 0 6px;letter-spacing:.04em}
+.sub{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-soft);margin:0 0 24px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:0 auto 26px;max-width:260px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--gold-soft)}
+.orn i{font-style:normal;font-size:.8rem}
+.hero p.lead{max-width:480px;margin:0 auto 30px;font-size:1.15rem}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#fff;padding:15px 34px;text-decoration:none;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.btn.ghost{background:transparent;color:inherit;margin-left:10px}
+.hero .btn.ghost{color:var(--green-text)}
+.status{margin-top:26px;font-size:1rem;font-weight:500;letter-spacing:.12em;color:var(--text);text-transform:uppercase}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7b7a6d;margin-right:8px}
+.dot.on{background:#6fbf8a}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+section{padding:52px 0 8px;text-align:center}
+h2{font-family:var(--serif);font-weight:500;font-size:2rem;margin:0 0 6px;letter-spacing:.06em}
+section .orn{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;text-align:center}
+.card{background:var(--surface);border:1px solid var(--border);padding:32px 22px;outline:1px solid var(--border);outline-offset:-8px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 4px}
+.meta{font-size:.95rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+.card p{margin:12px 0 20px;color:var(--muted)}
+.card .btn{padding:12px 26px}
+.grid .card:only-child{max-width:440px;width:100%;margin:0 auto}
+table{width:100%;max-width:420px;margin:0 auto;border-collapse:collapse;font-size:1.15rem}
+td{padding:11px 4px;border-bottom:1px solid var(--border);text-align:left}
+td:last-child{text-align:right}
+tr.today td{color:var(--gold);font-weight:500}
+.contact{line-height:1.9}
+.contact a{color:var(--text);text-decoration-color:var(--gold-soft);text-underline-offset:4px}
+footer{margin-top:56px;padding:28px 20px;text-align:center;border-top:1px solid var(--border);background:var(--green);color:var(--text);font-size:.9rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.sticky{position:sticky;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--green);border-top:1px solid var(--border);text-align:center;display:none}
+.sticky .btn{display:block}
+@media(max-width:600px){.sticky{display:block}.btn.ghost{margin:12px 0 0}}
+footer a{color:var(--text);margin:0 12px;text-underline-offset:4px}
+.legal{padding-top:44px;padding-bottom:20px;text-align:left}
+.legal h1{font-family:var(--serif);font-weight:500;font-size:2rem;margin:0 0 18px}
+.legal h2{font-size:1.2rem;margin:26px 0 6px;text-align:left}
+.legal p{margin:6px 0}
+.legal a{color:var(--text)}
+.back{display:inline-block;margin-bottom:18px}
+.cookie{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 32px);max-width:460px;background:var(--surface);color:var(--text);border:1px solid var(--gold-soft);outline:1px solid var(--gold-soft);outline-offset:-8px;padding:34px 28px 30px;z-index:50;font-size:1.05rem;line-height:1.6;text-align:center;display:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+.cookie .ct{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;margin-bottom:8px}
+.cookie.show{display:block}
+.cookie a{color:var(--text)}
+.cookie button{margin-top:18px;padding:12px 26px;font-size:.9rem;font-family:inherit;cursor:pointer}
+.cookie .btn.ghost{margin:18px 0 0 8px;color:var(--text);border-color:var(--gold-soft)}
+
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="frame"><div class="frame-in">
+    <div class="eyebrow">Langerwehe</div>
+    <h1>Barbershop<br>House of Hair</h1>
+    <div class="sub">Herren &amp; Kinder</div>
+    <div class="orn"><i>◆</i></div>
+    <p class="lead">Handwerk, Sorgfalt und ein gepflegter Auftritt. Reservieren Sie Ihren Termin bequem online.</p>
+    <a class="btn cal" href="#">Termin buchen</a>
+    <a class="btn ghost" href="tel:+4924239144276">Anrufen</a>
+    <div class="status"><span class="dot" id="dot"></span><span id="statustext"></span></div>
+  </div></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>Unser Angebot</h2>
+    <div class="orn"><i>◆</i></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Haarschnitt</h3>
+        <span class="meta">30 Minuten</span>
+        <p>Für Herren und Kinder, ganz nach Ihren Wünschen.</p>
+        <a class="btn cal" href="#">Termin buchen</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Öffnungszeiten</h2>
+    <div class="orn"><i>◆</i></div>
+    <table>
+      <tr data-d="1"><td>Montag</td><td>09:00–19:00</td></tr>
+      <tr data-d="2"><td>Dienstag</td><td>09:00–19:00</td></tr>
+      <tr data-d="3"><td>Mittwoch</td><td>09:00–19:00</td></tr>
+      <tr data-d="4"><td>Donnerstag</td><td>09:00–19:00</td></tr>
+      <tr data-d="5"><td>Freitag</td><td>09:00–19:00</td></tr>
+      <tr data-d="6"><td>Samstag</td><td>09:00–17:00</td></tr>
+      <tr data-d="0"><td>Sonntag</td><td>Geschlossen</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Besuchen Sie uns</h2>
+    <div class="orn"><i>◆</i></div>
+    <div class="contact">
+      Barbershop House of Hair<br>
+      Hauptstraße 107<br>
+      52379 Langerwehe<br>
+      <a href="tel:+4924239144276">02423 9144276</a><br>
+      <a href="https://www.google.com/maps/search/?api=1&query=Barbershop+House+of+Hair+Hauptstra%C3%9Fe+107+52379+Langerwehe" target="_blank" rel="noopener">Route anzeigen</a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap legal" id="impressum" hidden>
+  <a class="back" href="#">← Zurück zur Startseite</a>
+  <h1>Impressum</h1>
+  <p><b>Angaben gemäß § 5 DDG</b></p>
+  <p>Barbershop House of Hair<br>[Vor- und Nachname des Inhabers]<br>Hauptstraße 107<br>52379 Langerwehe</p>
+  <h2>Kontakt</h2>
+  <p>Telefon: <a href="tel:+4924239144276">02423 9144276</a><br>E-Mail: [E-Mail-Adresse]</p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>[Umsatzsteuer-Identifikationsnummer, falls vorhanden]</p>
+  <h2>Berufsbezeichnung und zuständige Kammer</h2>
+  <p>Friseurhandwerk, verliehen in der Bundesrepublik Deutschland<br>Zuständige Kammer: [bitte prüfen, z. B. Handwerkskammer Aachen]</p>
+  <h2>Verantwortlich für den Inhalt</h2>
+  <p>[Vor- und Nachname des Inhabers], Anschrift wie oben</p>
+</div>
+
+<div class="wrap legal" id="datenschutz" hidden>
+  <a class="back" href="#">← Zurück zur Startseite</a>
+  <h1>Datenschutzerklärung</h1>
+  <h2>1. Verantwortlicher</h2>
+  <p>Barbershop House of Hair, [Vor- und Nachname des Inhabers], Hauptstraße 107, 52379 Langerwehe<br>Telefon: 02423 9144276, E-Mail: [E-Mail-Adresse]</p>
+  <h2>2. Hosting und Server-Logfiles</h2>
+  <p>Diese Website wird bei [Hosting-Anbieter, z. B. Vercel Inc., USA] gehostet. Beim Aufruf der Seite verarbeitet der Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browsertyp (Server-Logfiles). Das ist nötig, damit die Seite angezeigt werden kann und sicher läuft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+  <h2>3. Keine Cookies, kein Tracking</h2>
+  <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Schriften werden nicht von fremden Servern geladen. Im Browser wird lediglich Ihre Auswahl im Cookie-Hinweis am unteren Bildschirmrand gespeichert („Akzeptieren“ oder „Ablehnen“). Das ist technisch notwendig, bleibt auf Ihrem Gerät und wird nicht weitergegeben. Tracking- oder Werbe-Cookies setzen wir nicht, unabhängig von Ihrer Auswahl.</p>
+  <h2>4. Terminbuchung über cal.com</h2>
+  <p>Wenn Sie auf „Termin buchen“ klicken, werden Sie auf die Seite von cal.com weitergeleitet. Dort geben Sie Ihren Namen, Ihre E-Mail-Adresse und den gewünschten Termin ein. Wir verarbeiten diese Daten, um Ihren Termin durchzuführen und zu bestätigen (Art. 6 Abs. 1 lit. b DSGVO). Dabei verarbeitet auch cal.com Ihre Daten. Weitere Informationen finden Sie in der Datenschutzerklärung von cal.com: <a href="https://cal.com/privacy" target="_blank" rel="noopener">cal.com/privacy</a>.</p>
+  <h2>5. Kontakt per Telefon oder E-Mail</h2>
+  <p>Wenn Sie uns anrufen oder schreiben, verarbeiten wir Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO).</p>
+  <h2>6. Externe Links</h2>
+  <p>Der Link „Route anzeigen“ führt zu Google Maps. Erst wenn Sie darauf klicken, werden Daten an Google übertragen. Es gelten die Datenschutzbestimmungen von Google.</p>
+  <h2>7. Ihre Rechte</h2>
+  <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+</div>
+
+<footer>Barbershop House of Hair · Langerwehe<br><br><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></footer>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie-Hinweis"><b class="ct">Cookies &amp; Datenschutz</b>Wir respektieren Ihre Privatsphäre. Diese Seite setzt <b>keine Tracking- oder Werbe-Cookies</b>. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.<br><button class="btn" id="cookie-ok" type="button">Akzeptieren</button><button class="btn ghost" id="cookie-no" type="button">Ablehnen</button></div>
+<div class="sticky"><a class="btn cal" href="#">Termin buchen</a></div>
+
+<script>
+var CAL_USER = "abdullah-qayoomi-gzi7vt";
+document.querySelectorAll("a.cal").forEach(function(a){
+  a.href = "https://cal.com/" + CAL_USER;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+var H = {0:null,1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,17]};
+var now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+var row = document.querySelector('tr[data-d="' + d + '"]');
+if(row) row.className = "today";
+var t = H[d], open = t && h >= t[0] && h < t[1];
+document.getElementById("dot").className = "dot" + (open ? " on" : "");
+document.getElementById("statustext").textContent = open
+  ? "Jetzt geöffnet bis " + t[1] + ":00 Uhr"
+  : "Gerade geschlossen";
+var cb = document.getElementById("cookie");
+try{ if(!localStorage.getItem("hoh-info")) cb.className = "cookie show"; }catch(e){ cb.className = "cookie show"; }
+function choose(v){ cb.className = "cookie"; try{ localStorage.setItem("hoh-info", v); }catch(e){} }
+document.getElementById("cookie-ok").onclick = function(){ choose("akzeptiert"); };
+document.getElementById("cookie-no").onclick = function(){ choose("abgelehnt"); };
+function route(){
+  var v = location.hash.replace("#", "");
+  var legal = (v === "impressum" || v === "datenschutz");
+  document.querySelectorAll(".hero, .wrap:not(.legal), .sticky").forEach(function(e){ e.style.display = legal ? "none" : ""; });
+  document.querySelectorAll(".legal").forEach(function(e){ e.hidden = (e.id !== v); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
